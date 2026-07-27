@@ -11,6 +11,8 @@ if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]; then
 fi
 export PATH
 
+PROMPT_COMMAND='PS1_CMD1=$(git branch --show-current 2>/dev/null)'; PS1='[\u@\H (\j) \W ${PS1_CMD1}]\\$ '
+
 # Uncomment the following line if you don't like systemctl's auto-paging feature:
 # export SYSTEMD_PAGER=
 
@@ -23,8 +25,6 @@ if [ -d ~/.bashrc.d ]; then
     done
 fi
 unset rc
-
-eval "$(starship init bash)"
 
 function cd() {
     new_directory="$*";
